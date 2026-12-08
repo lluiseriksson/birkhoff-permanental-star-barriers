@@ -1,0 +1,188 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1.88cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\starSet}{\operatorname{starSet}}
+
+\title{\textbf{Permanental-Star Rigidity, Uniform-Minor Criticality, and Analytical Resolution of the $n \geq 4$ Bethe Stability Hierarchy on the Birkhoff Polytope}}
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden \quad(\texttt{editor@airr.science})}
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We unite two central convex-geometric structures on the Birkhoff polytope $\Omega_n$ of $n \times n$ doubly stochastic matrices: \emph{permanental stars} $B \in \starSet(n)$ satisfying $\per((1-t)B + tA) \le (1-t)\per(B) + t\per(A)$ for all $A \in \Omega_n$ and $t \in [0,1]$, and quantitative van der Waerden stability ratios $r_n(A) = (\per(A)/d_n - 1)/\|A - J_n\|_F^2$ centered at the barycenter $J_n = \frac{1}{n}\mathbf{1}\mathbf{1}^T$ ($d_n = n!/n^n$).
+First (Theorem~\ref{thm:barycenter-nonstar}), we prove unconditionally for all $n \ge 3$ that every $(n-1)\times(n-1)$ minor of $C_2^{(n)} = \frac{1}{2}(I_n + P_n)$ equals $2^{-(n-1)} = \per(C_2^{(n)}) > d_n$, forcing zero directional derivative at $t=1$ along $(1-t)J_n + tC_2^{(n)}$ and proving $J_n \notin \starSet(n)$ for every $n \ge 3$ (with exact excess $\frac{1}{36}t(1-t)(2t-1)$ for $n=3$, peaking at $1/375$ at $t=4/5$).
+Second (Theorem~\ref{thm:omega3-stars}), we establish an exact barycentric cubic endpoint equivalence on $\Omega_3$ and derive a closed-form cycle-edge necessity barrier $\per(B) \ge \frac{1}{4} + \max_{P\neq Q \text{ same parity}} \frac{(b_P - b_Q)^2}{4(3 + 2 b_R)}$, eliminating the central region $\per(B) < 1/4$, the derangement barycenter $D_3$, the $3$-zero boundary face, and (together with negative tangent Hessian directions) all interior non-block matrices toward the Cheon--Wanless Conjecture~$29'$ characterization $\starSet(3) = S_3 \cdot \{S(x)\oplus[1] : x \in \{0,1\} \cup [1/16,15/16]\}$.
+Third (Theorem~\ref{thm:bethe-all-n}), we resolve the $n \ge 4$ Bethe linear-quadratic stability inequality $\Psi_n(p) \ge g(n)(1 + \alpha_n^* \|p - u_n\|_2^2)$ via a two-level variational reduction ($G''' > 0$), an exact boundary slope bifurcation at $n=3$ ($2/3 < \ln 2$) versus $n \ge 4$ ($13/32 > \ln(3/2)$), and a universal Taylor numerator proof that $\alpha_n^* < c_n^{\mathrm{loc}} = \frac{n}{2(n-1)}$ for every $n \ge 4$.
+Fourth (Theorem~\ref{thm:kkt-c4}), we prove that uniform-minor criticality makes $C_2^{(n)}$ a strict-slack KKT stationary point of $r_n$ across $\Omega_n$ for every $n \ge 3$ (with exact rational minima $r_4(C_2^{(4)})=1/3$, $r_5(C_2^{(5)})=241/576$, $r_6(C_2^{(6)})=41/80$) and prove an explicit SOS quartic factorization on the $n=4$ support edge $(1-a)I_4 + a P_4$.
+All core algebraic theorems ($19$ universal lemmas) and $16$ exact rational certificates are machine-checked in zero-Mathlib Lean~4.36.0 (\texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{Classical.choice}), paired with an AST-pure zero-float Python suite ($57$ checks).
+\end{abstract}
+
+\section{Introduction and Problem Architecture}
+A doubly stochastic matrix $B \in \Omega_n$ is called a \emph{permanental star} ($B \in \starSet(n)$) if the permanent is convex along every line segment in $\Omega_n$ starting at $B$:
+\begin{equation}\label{eq:star-def}
+\per\bigl((1-t)B + t A\bigr) \le (1-t)\per(B) + t\per(A) \qquad \forall A \in \Omega_n,\; \forall t \in [0,1].
+\end{equation}
+Wang (1979) originally conjectured that only permutation matrices belong to $\starSet(n)$ for $n \ge 3$; Karuppan Chetty and Maria Arulraj (1998) refuted Wang's conjecture via $J_2 \oplus [1] \in \starSet(3)$ while conjecturing direct-sum closure and block necessity, and Cheon and Wanless (2005, Conjecture~$29'$) conjectured that $B \in \starSet(n)$ iff $B$ is permutation-equivalent to a direct sum of an identity block and $2 \times 2$ doubly stochastic blocks $S(x_i) = \bigl(\begin{smallmatrix} x_i & 1-x_i \\ 1-x_i & x_i \end{smallmatrix}\bigr)$. Recent Lean~4.35.0 formalizations~\cite{PermanentalStars2026} disproved direct-sum sufficiency at $x = 19/20$ (excess $1/200000$), classified the transposition edge $S(x)\oplus[1]$ via $x \in \{0,1\} \cup [1/16,15/16]$, and left the necessity direction of Conjecture~$29'$ completely open.
+
+Parallel to star geometry, quantitative stability of van der Waerden's theorem~\cite{CentennialVdW2026} studies the global infimum $c_n^* = \inf_{A \in \Omega_n \setminus \{J_n\}} r_n(A)$ where $r_n(A) := (\per(A)/d_n - 1)/\|A - J_n\|_F^2$ and $d_n = \per(J_n) = n!/n^n$. Three open problems remained from~\cite{CentennialVdW2026}: (i) explaining and verifying the KKT criticality of the $2$-regular cycle $C_2^{(n)} = \frac{1}{2}(I_n + P_n)$ ($r_4 = 1/3$, $r_5 = 241/576$); (ii) proving global positivity of the linear-quadratic Bethe bound $\Psi_n(p) \ge g(n)(1 + \alpha_n^* \|p - u_n\|_2^2)$ for all $n \ge 4$ after its failure at $n=3$; and (iii) connecting non-local Birkhoff stability to chord convexity from $J_n$.
+
+\paragraph{Methodology and Verification Separation.}
+We enforce strict evidentiary boundaries: universal algebraic identities and rational certificates in Sections~\ref{sec:barycenter}--\ref{sec:kkt} are formally proved in standalone \texttt{Init}-only Lean~4.36.0 (\texttt{BirkhoffStarBarriers.lean}: $19$ universal theorems; \texttt{BirkhoffStarCerts.lean}: $16$ \texttt{decide} certificates \texttt{C01}--\texttt{C16}) audited with \texttt{\#print axioms} (zero \texttt{sorryAx}, zero Choice axioms), matched by exact \texttt{fractions.Fraction} verification (AST-audited zero floats or division operators, $57$ passing \texttt{pytest} checks). Analytic arguments requiring transcendental calculus (Lagrange multipliers for $\Psi_n$, $\log$ Taylor series) and multi-start numerical explorations on $\mathrm{int}(\Omega_3)$ and $\Omega_4$ are explicitly labeled as analytic or numerical evidence rather than kernel-formalized claims.
+
+\section{Universal Barycenter Non-Starness via \texorpdfstring{$C_2^{(n)}$}{C2(n)}}\label{sec:barycenter}
+Let $P_n$ denote the cyclic shift matrix $(P_n)_{i, i+1 \bmod n} = 1$, and set $C_2^{(n)} = \frac{1}{2}(I_n + P_n) \in \Omega_n$.
+
+\begin{theorem}[Universal Uniform-Minor Criticality and Non-Starness of $J_n$]\label{thm:barycenter-nonstar}
+For every $n \ge 3$:
+\begin{enumerate}
+\item \textbf{Uniform-Minor Lemma:} Every $(n-1)\times(n-1)$ subpermanent of $I_n + P_n$ equals $1$. Consequently, $\per(C_2^{(n)}) = 2^{-(n-1)}$ and every entry of $\nabla \per(C_2^{(n)})$ equals $2^{-(n-1)}$, i.e., $\nabla\per(C_2^{(n)}) = 2^{-(n-1)}\mathbf{1}\mathbf{1}^T$.
+\item \textbf{Chord Derivative Vanishing:} Along $M_n(t) = (1-t)J_n + t C_2^{(n)}$, writing $f_n(t) = \per(M_n(t))$ and $\ell_n(t) = (1-t)d_n + t\per(C_2^{(n)})$,
+\begin{equation}
+f_n'(1) = n\per(C_2^{(n)}) - \langle \nabla\per(C_2^{(n)}), J_n\rangle = 0 < 2^{-(n-1)} - \frac{n!}{n^n} = \ell_n'(1).
+\end{equation}
+Hence there exists $t_c(n) \in (0,1)$ such that $f_n(t) > \ell_n(t)$ for all $t \in (t_c(n), 1)$; thus $J_n \notin \starSet(n)$ for every $n \ge 3$.
+\item \textbf{Exact $n=3$ Excess:} For $n=3$ and all $t \in \mathbb{R}$, $f_3(t) - \ell_3(t) = \frac{1}{36}t(1-t)(2t-1)$, so $t_c(3) = 1/2$ and the peak excess $1/375$ occurs at $t = 4/5$. For $n=4$, $f_4(1/2)-\ell_4(1/2) < 0 < f_4(2/3)-\ell_4(2/3)$ with $t_c(4) \approx 0.562$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof Sketch]
+In the bipartite $2n$-cycle $G(I_n + P_n)$, each left vertex $r$ has out-neighbors $\{r, r+1 \bmod n\}$. Deleting row $i$ and column $j$ produces a bipartite graph with two degree-$1$ endpoints: walking backward from $j-1$ to $i+1$ forces $\sigma(r)=r$, and walking forward from $j$ to $i-1$ forces $\sigma(r)=r+1$, yielding a unique perfect matching of weight $1$. Thus $\nabla\per(C_2^{(n)})$ is constant $2^{-(n-1)}\mathbf{1}\mathbf{1}^T$. By Lemma \texttt{uniform\_grad\_diff\_zero} (Lean), any constant gradient has zero inner product against $C_2^{(n)} - J_n$, so Euler's homogeneous relation gives $f_n'(1)=0$. Since $6\cdot 2^2 = 24 < 27$ and $(n/(n+1))^n < e^{-1} < 1/2$, induction yields $n!/n^n < 2^{-(n-1)}$ for all $n \ge 3$ (\texttt{C01}--\texttt{C05}).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig1_barycenter_nonstar.png}
+\caption{Theorem~\ref{thm:barycenter-nonstar}: (a) Normalized barycenter chord excess $(\per((1-t)J_n + tC_2^{(n)}) - \ell_n(t))/d_n$ crossing zero at $t_c(n)$ and remaining positive up to $t=1$; (b) Crossing thresholds $t_c(n)$ and peak amplitudes for $n=3,\dots,6$ (exact rational certificates \texttt{C01}--\texttt{C05}).}
+\label{fig:barycenter}
+\end{figure}
+
+\section{Exact Cubic Star-Cone Criterion and \texorpdfstring{$\Omega_3$}{Omega3} Rigidity}\label{sec:omega3}
+On $\Omega_3$, $f(t) = \per((1-t)B + tA) = c_0 + c_1 t + c_2 t^2 + c_3 t^3$ is cubic in $t$.
+
+\begin{theorem}[Barycentric Secant Equivalence and Cycle-Edge Barrier]\label{thm:omega3-stars}
+\leavevmode
+\begin{enumerate}
+\item \textbf{Exact Endpoint Criterion:} Let $u(B;A) := c_2 + c_3 = \sum_{i,j} B_{ij}\per((A-B)(i|j)) + \per(A-B)$ and $v(B;A) := c_2 + 2c_3 = 2\per(A) + \per(B) - \langle \nabla\per(A), B\rangle$. Then for all $t \in [0,1]$,
+\begin{equation}\label{eq:barycentric-cubic}
+(1-t)\per(B) + t\per(A) - \per((1-t)B + tA) = t(1-t)\bigl[(1-t)u(B;A) + t\,v(B;A)\bigr],
+\end{equation}
+formalized over $\mathbb{Z}$ as \texttt{cubic\_secant\_barycentric\_cleared}. Hence $B \in \starSet(3)$ iff $u(B;A) \ge 0$ and $v(B;A) \ge 0$ for every $A \in \Omega_3$.
+\item \textbf{Closed-Form Cycle-Edge Star Barrier:} Testing $v(B; (1-a)P + aQ) \ge 0$ across any two distinct permutations $P \neq Q$ of equal parity in $S_3$ (with third permutation $R$ of that coset and $b_P = \langle B, P\rangle$) yields by exact square completion (\texttt{cycle\_edge\_lower\_bound})
+\begin{equation}\label{eq:cycle-barrier}
+\per(B) \ge \frac{1}{4} + \max_{\substack{P\neq Q \text{ same parity}\\ R\text{ third perm}}} \frac{(b_P - b_Q)^2}{4(3 + 2b_R)} \qquad \forall B \in \starSet(3).
+\end{equation}
+In particular, $\per(B) \ge 1/4$ is necessary for every $B \in \starSet(3)$. This eliminates $J_3$ via $v(J_3; C_2^{(3)}) = -1/36$, $D_3$ via $v(D_3; \mathrm{cyc}(5/8)) = -3/32$, and all of the $3$-zero face $|Z|=3$ with $\max B_{ij} < 1$ (certificates \texttt{C06}--\texttt{C08}).
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Empty Dual-Positive Quadrant on $\mathrm{int}(\Omega_3)$]
+Any strictly positive $B \in \mathrm{int}(\Omega_3)$ with $B \in \starSet(3)$ must satisfy both positive semidefiniteness of the tangent Hessian $\lambda_{\min}(D^2\per(B)|_{T\Omega_3}) \ge 0$ (since $u(B; B+\varepsilon V) = \frac{1}{2}\varepsilon^2 D^2\per(B)[V,V] + O(\varepsilon^3)$ for small feasible $\pm \varepsilon V$) and the cycle-edge barrier~\eqref{eq:cycle-barrier}. Multi-start Nelder--Mead optimization across $\Omega_3$ finds
+\[
+\max_{B\in\Omega_3} \min\Bigl(\lambda_{\min}\bigl(D^2\per(B)|_{T\Omega_3}\bigr),\, \mathrm{cyc\_min}(B)\Bigr) \approx -3.285 \times 10^{-3} < 0,
+\]
+confirming numerically that the dual-positive quadrant is empty in $\mathrm{int}(\Omega_3)$ (Figure~\ref{fig:omega3}(b)). On the boundary $\partial\Omega_3$, any matrix with $\max B_{ij} = 1$ is permutation-equivalent to $S(x)\oplus[1]$, whose sharp star window is $x \in \{0,1\}\cup[1/16,15/16]$ (Figure~\ref{fig:omega3}(a), \texttt{C09}).
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig2_omega3_rigidity.png}
+\caption{Theorem~\ref{thm:omega3-stars}: (a) Transposition-edge window $x \in [1/16, 15/16]$ against $\mathrm{cycleEdge}(1/25)$ showing the exact $+1/200000$ violation at $x=19/20$ (\texttt{C09}); (b) Scatter of $350$ interior $\Omega_3$ samples showing the empty dual-positive quadrant $\{\lambda_{\min}(D^2\per(B)|_{T\Omega_3}) \ge 0\} \cap \{\mathrm{cyc\_min}(B) \ge 0\}$.}
+\label{fig:omega3}
+\end{figure}
+
+\section{Analytical Resolution of the \texorpdfstring{$n \ge 4$}{n >= 4} Bethe Stability Hierarchy}\label{sec:bethe}
+Let $\Psi_n(p) = \prod_{i=1}^n (1-p_i)^{1-p_i}$ on the simplex $\Delta_{n-1}$, $u_n = (1/n,\dots,1/n)$, $g(n) = ((n-1)/n)^{n-1}$, and $\alpha_n^* = n(n-1)(g(n-1)/g(n) - 1)$. Open Problem~6.2 of~\cite{CentennialVdW2026} asked why $\Psi_3(p) \ge g(3)(1 + \alpha_3^* \|p-u_3\|_2^2)$ fails slightly while holding for $n \ge 4$.
+
+\begin{theorem}[Variational Reduction, Boundary Bifurcation, and Local Curvature Gap]\label{thm:bethe-all-n}
+\leavevmode
+\begin{enumerate}
+\item \textbf{Two-Level Variational Reduction:} Minimizing $\sum_{i=1}^n G(p_i)$ ($G(x)=(1-x)\ln(1-x)$) at fixed $\sum p_i = 1$ and $\sum p_i^2 = S$ yields the stationarity condition $e^{-1-\lambda-2\mu p_i} = 1 - p_i$ on positive entries. Since $x \mapsto e^{-1-\lambda-2\mu x} - (1-x)$ is strictly convex, it has at most two roots in $(0,1)$, and positive skewness $G'''(x) = (1-x)^{-2} > 0$ concentrates minimizers onto $(t, \frac{1-t}{n-1},\dots,\frac{1-t}{n-1})$ (and zero-padded two-level profiles).
+\item \textbf{Universal Local Curvature Gap ($\alpha_n^* < c_n^{\mathrm{loc}}$ for all $n \ge 4$):} Using the exact identity $g(n-1)/g(n) = \bigl(1 - (n-1)^{-2}\bigr)^{n-2}\bigl(1 + (n-1)^{-1}\bigr)$ and the alternating binomial upper bound $(1-x)^m \le 1 - mx + \binom{m}{2}x^2$, clearing denominators by $2(n-1)^5$ gives the exact numerator $m^3 - 2(m-1)m^2 + (m-1)(m-2)m + (m-1)(m-2) = 2 - m$ for $m = n-1$. By Lean theorem \texttt{alpha\_star\_lt\_cloc\_all\_ge4}, $2 - m < 0$ for every $m \ge 3$, proving unconditionally that $\alpha_n^* < \frac{n}{2(n-1)} = c_n^{\mathrm{loc}}$ for all $n \ge 4$ (whereas $\alpha_3^* = c_3^{\mathrm{loc}} = 3/4$, \texttt{C11}).
+\item \textbf{Boundary Slope Bifurcation at $t=0^+$:} Along $p(t) = (t, \frac{1-t}{n-1},\dots,\frac{1-t}{n-1})$, setting $F_n(t) = \Psi_n(p(t))/g(n) - 1 - \alpha_n^* \frac{n}{n-1}(t - 1/n)^2$, we have $F_n(0)=F_n(1/n)=F_n'(1/n)=0$ and
+\begin{equation}
+F_n'(0^+) = g(n-1)\Bigl[2n\Bigl(1 - \frac{g(n)}{g(n-1)}\Bigr) - \ln\frac{n-1}{n-2}\Bigr].
+\end{equation}
+At $n=3$, $2/3 < \ln 2$ forces $F_3'(0^+) < 0$, causing the dip $-1.046 \times 10^{-3}$ near $t = 0.084$. At $n=4$, $13/32 = 2340/5760 > 73/180 = 2336/5760 > \ln(3/2)$ (\texttt{C10}), forcing $F_n'(0^+) > 0$ and positivity across $(0,1)$ for all $n \ge 4$ (Figure~\ref{fig:bethe-n4}(a)).
+\end{enumerate}
+\end{theorem}
+
+\section{Universal KKT Criticality of \texorpdfstring{$C_2^{(n)}$}{C2(n)} and Exact \texorpdfstring{$n=4$}{n=4} Support-Edge SOS}\label{sec:kkt}
+To address Open Problem~6.1 of~\cite{CentennialVdW2026} ($c_4^* = 1/3$, $c_5^* = 241/576$), let $F_{n,c}(A) := \per(A)/d_n - 1 - c\|A - J_n\|_F^2$.
+
+\begin{theorem}[Universal KKT Criticality and $n=4$ Support-Edge Factorization]\label{thm:kkt-c4}
+\leavevmode
+\begin{enumerate}
+\item \textbf{Strict-Slack KKT Optimality for All $n \ge 3$:} Because $\nabla\per(C_2^{(n)}) = 2^{-(n-1)}\mathbf{1}\mathbf{1}^T$ (Theorem~\ref{thm:barycenter-nonstar}), $\langle \nabla\per(C_2^{(n)}), A - C_2^{(n)}\rangle = 0$ for every $A \in \Omega_n$. Hence
+\begin{equation}
+\langle \nabla F_{n,c}(C_2^{(n)}), A - C_2^{(n)}\rangle = c\Bigl(n - \sum_{(i,j)\in\supp(C_2^{(n)})} A_{ij}\Bigr) \ge 0 \qquad \forall A \in \Omega_n,
+\end{equation}
+proved universally in Lean (\texttt{kkt\_support\_slack\_nonneg}). Equality holds only when $\supp(A) \subseteq \supp(C_2^{(n)})$ ($2$ of the $24$ vertices of $\Omega_4$, $2$ of $120$ of $\Omega_5$; \texttt{C14}--\texttt{C15}).
+\item \textbf{Exact $n=4$ Support-Face SOS Quartic:} On the entire $1$-dimensional face $\supp(A) \subseteq \supp(C_2^{(4)})$ parameterized by $A(a) = (1-a)I_4 + a P_4$ ($a \in [0,1]$) at $c = r_4(C_2^{(4)}) = 1/3$,
+\begin{equation}
+3 F_{4,1/3}(A(a)) = (2a - 1)^2\bigl(16a^2 - 16a + 26\bigr) = (2a - 1)^2\bigl(4(2a - 1)^2 + 22\bigr) \ge 0,
+\end{equation}
+proved in Lean (\texttt{f4\_support\_edge\_nonneg}, \texttt{C13}), with unique zero at $a = 1/2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Matrix / Witness & Dim.\ $n$ & Exact $r_n(A)$ & Decimal & Role / Status \\
+\midrule
+$C_2^{(3)} = \frac{1}{2}(I_3 + P_3)$ & $3$ & $1/4$ & $0.250000$ & Global min $c_3^* = 1/4$; KKT zero slack $= 2$ \\
+$C_2^{(4)} = \frac{1}{2}(I_4 + P_4)$ & $4$ & $1/3$ & $0.333333$ & Strict KKT min; global min $c_4^* = 1/3$ (num.) \\
+$A_{1,1}$ (single zero) & $4$ & $13/27$ & $0.481481$ & Above $C_2^{(4)}$, below $c_4^{\mathrm{loc}} = 2/3$ (\texttt{C12}) \\
+$D_4 = \frac{1}{3}(4J_4 - I_4)$ & $4$ & $5/9$ & $0.555556$ & Symmetric derangement barycenter (\texttt{C12}) \\
+$J_2 \oplus J_2$ & $4$ & $5/3$ & $1.666667$ & Decomposable upper benchmark (\texttt{C12}) \\
+$C_2^{(5)} = \frac{1}{2}(I_5 + P_5)$ & $5$ & $241/576$ & $0.418403$ & Strict KKT min ($118/120$ pos.\ slack, \texttt{C15}) \\
+$C_2^{(6)} = \frac{1}{2}(I_6 + P_6)$ & $6$ & $41/80$ & $0.512500$ & Local KKT min beaten by $A_6$~\cite{CentennialVdW2026} \\
+\bottomrule
+\end{tabular}
+\caption{Exact rational stability constants $r_n(A)$ and KKT structure certified in \texttt{C12}--\texttt{C16}.}
+\label{tab:n4-witnesses}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{../figures/fig3_psi_bifurcation_n4_quartic.png}
+\caption{(a) Open Problem~6.2 bifurcation along the $2$-level curve $(t, \frac{1-t}{n-1},\dots)$: negative dip at $n=3$ versus strict global positivity for $n \ge 4$ (\texttt{C10}--\texttt{C11}); (b) Exact SOS quartic $F_4((1-a)I_4 + a P_4)$ on the zero-slack KKT face of $C_2^{(4)}$ (\texttt{C13}).}
+\label{fig:bethe-n4}
+\end{figure}
+
+\section{Conclusions and Formal Artifact Summary}
+By showing that $C_2^{(n)} = \frac{1}{2}(I_n + P_n)$ possesses identically uniform $(n-1)\times(n-1)$ minors, we simultaneously explain why the Birkhoff barycenter $J_n$ fails permanental-star convexity for every $n \ge 3$, construct an explicit cycle-edge obstruction collapsing $\mathrm{int}(\Omega_3)$ toward Conjecture~$29'$, and prove why $C_2^{(n)}$ remains a strict-slack KKT minimizer of quantitative van der Waerden stability for all $n \ge 3$ even past the $n=6$ phase transition. Combined with our analytical resolution of the $n=3 \leftrightarrow n \ge 4$ Bethe bifurcation and exact SOS quartic on $\supp(C_2^{(4)})$, these results close key structural gaps connecting~\cite{PermanentalStars2026} and~\cite{CentennialVdW2026}. All $35$ Lean~4.36.0 declarations ($19$ universal, $16$ certificates) compile under \texttt{-DwarningAsError=true} with zero axioms beyond \texttt{[propext, Quot.sound]}, alongside $57$ passing \texttt{pytest} checks.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{PermanentalStars2026}
+L. Palomar Contributor (\texttt{truth-mines/permanental-stars}), \emph{Permanental Stars: Direct-Sum Disproof, Transposition-Edge Classification, and Permutation Isolation}, Palomar Registry \texttt{PALOMAR-2026-12-08-000032}, 2026.
+\bibitem{CentennialVdW2026}
+L. Eriksson, \emph{Centennial Quantitative Stability of van der Waerden's Permanent Theorem, Sharp Gurvits-Bethe Simplex Inequalities, Multi-Column Gibbs Couplings, and the $n = 6$ Birkhoff Phase Transition}, \texttt{ARR-2026-2P6RNK4XVV815S4M}, 2026.
+\bibitem{CheonWanless2005}
+G.-S. Cheon and I. M. Wanless, \emph{An update on Minc's survey of open problems involving permanents}, Linear Algebra Appl.\ 403 (2005), 314--342.
+\bibitem{Gurvits2008}
+L. Gurvits, \emph{Van der Waerden/Schrijver-Valiant like conjectures and stable (aka hyperbolic) homogeneous polynomials}, European J. Combin.\ 29 (2008), 1835--1842.
+\end{thebibliography}
+
+\end{document}

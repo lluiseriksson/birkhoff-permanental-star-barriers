@@ -1,0 +1,8 @@
+{
+  "id": "C10",
+  "ln2_lower_bound": "149337754816/215448838605",
+  "ln32_upper_bound": "713444366983/1759570312500",
+  "n3_linear_slope": "2/3",
+  "n4_linear_slope": "13/32",
+  "title": "Exact rational boundary slope bifurcation n=3 (2/3 < ln 2) vs n=4 (13/32 > ln 3/2)"
+}

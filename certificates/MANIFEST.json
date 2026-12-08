@@ -1,0 +1,71 @@
+{
+  "algorithm": "SHA-256",
+  "ast_clean": true,
+  "certificate_count": 16,
+  "certificates": {
+    "C01": {
+      "file": "C01.json",
+      "sha256": "3525170a8d32534b0fe5f144657416f9f8e16b81210ed8f1e9446612a934704e"
+    },
+    "C02": {
+      "file": "C02.json",
+      "sha256": "9535bc16aca78cead97b9faec71e45b5bd1b5bdc978406984cb8cc9a1acab330"
+    },
+    "C03": {
+      "file": "C03.json",
+      "sha256": "97a07dfe53afba0e949fa77ac89436957dd7df7d12cb44504a94315f1712fa8a"
+    },
+    "C04": {
+      "file": "C04.json",
+      "sha256": "b45ccd460c88ce3bd74551a809a205f94973632863af14825078e8838feea19e"
+    },
+    "C05": {
+      "file": "C05.json",
+      "sha256": "e078931094d44463c369c82d302901b20f22af923af0f258f756fb45d2220b92"
+    },
+    "C06": {
+      "file": "C06.json",
+      "sha256": "7f5c451251c7224c3b301c10719f897b016eee1d8ac16fc423b79901cee3eeb7"
+    },
+    "C07": {
+      "file": "C07.json",
+      "sha256": "95d13f7bc96de9035ed45f9f7f8e66e142f99865fd9d07218e9faa92ea134725"
+    },
+    "C08": {
+      "file": "C08.json",
+      "sha256": "bde91293321f8d5ec64f939f58d7e3dbd448732340bf2a944fa025cfdd1041de"
+    },
+    "C09": {
+      "file": "C09.json",
+      "sha256": "2d32745c77eec11a9376c9b7a338da0e83f312cb13a7ec2bb95ee56e11ccc390"
+    },
+    "C10": {
+      "file": "C10.json",
+      "sha256": "e2421794df681e96ce2fed10f4a5b9a63e6945cd04da5374ca90c34f7a7e0b81"
+    },
+    "C11": {
+      "file": "C11.json",
+      "sha256": "a22468ac4afff7982e1a3081c50bcb33233ab0769f252acfb569a4fd07681e04"
+    },
+    "C12": {
+      "file": "C12.json",
+      "sha256": "586e0175a0de3d8dc35c7b6d779cc0250bee24ba3aa2120a172491c8bf5c92f1"
+    },
+    "C13": {
+      "file": "C13.json",
+      "sha256": "bbcb664ef3501d424e38ba0cf58bf2bf491a0aa41638042e5df58247578c3f62"
+    },
+    "C14": {
+      "file": "C14.json",
+      "sha256": "9e50c8561aab91ad45a40050ad1965b5535c6b75e3148408db34ff3c96eb6ec6"
+    },
+    "C15": {
+      "file": "C15.json",
+      "sha256": "bde16c4605e17d5c0d4b1599a1c9312ad4667920fd5c999f02c59928851ea2ac"
+    },
+    "C16": {
+      "file": "C16.json",
+      "sha256": "85d9bed0ec766286586f2ec9c0edef3a7be234aeae19a580d01eb4be74ad0fd1"
+    }
+  }
+}

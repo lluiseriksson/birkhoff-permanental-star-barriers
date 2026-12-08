@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "Permanental-Star Rigidity, Cycle-Edge Criticality, and Analytical Resolution of the n >= 4 Bethe Stability Hierarchy on the Birkhoff Polytope"
+message: "If you use this software or formalization, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: Eriksson
+    given-names: Lluis
+    email: editor@airr.science
+repository-code: "https://github.com/lluiseriksson/birkhoff-permanental-star-barriers"
+license: MIT
+date-released: 2026-12-08
+keywords:
+  - Birkhoff polytope
+  - permanental stars
+  - van der Waerden permanent theorem
+  - Bethe stability
+  - Lean 4

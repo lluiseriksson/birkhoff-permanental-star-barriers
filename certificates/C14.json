@@ -1,0 +1,9 @@
+{
+  "id": "C14",
+  "max_slack": 4,
+  "min_slack": 0,
+  "positive_slack_vertices": 22,
+  "title": "Exact KKT directional derivative slack (4 - |supp(P) intersect supp(C2_4)|) over all 24 S_4 vertices",
+  "vertex_count": 24,
+  "zero_slack_vertices": 2
+}

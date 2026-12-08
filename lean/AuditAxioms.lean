@@ -1,0 +1,38 @@
+import BirkhoffStarBarriers
+import BirkhoffStarCerts
+
+#print axioms BirkhoffStarBarriers.sq_nonneg
+#print axioms BirkhoffStarBarriers.rowSum_const_mul
+#print axioms BirkhoffStarBarriers.matDot_const_of_rowSum
+#print axioms BirkhoffStarBarriers.uniform_grad_diff_zero
+#print axioms BirkhoffStarBarriers.uniform_minor_secant_excess_pos
+#print axioms BirkhoffStarBarriers.rowSum_nonneg
+#print axioms BirkhoffStarBarriers.rowSum_sub
+#print axioms BirkhoffStarBarriers.rowSum_sub_dot_nonneg
+#print axioms BirkhoffStarBarriers.kkt_support_slack_nonneg
+#print axioms BirkhoffStarBarriers.cubic_secant_barycentric_cleared
+#print axioms BirkhoffStarBarriers.cubic_secant_nonneg_of_endpoints
+#print axioms BirkhoffStarBarriers.cycle_edge_square_completion_core
+#print axioms BirkhoffStarBarriers.cycle_edge_lower_bound
+#print axioms BirkhoffStarBarriers.j3_c2_exact_excess
+#print axioms BirkhoffStarBarriers.j3_nonstar_interval
+#print axioms BirkhoffStarBarriers.f4_support_edge_sos
+#print axioms BirkhoffStarBarriers.f4_support_edge_nonneg
+#print axioms BirkhoffStarBarriers.alpha_star_taylor_numerator
+#print axioms BirkhoffStarBarriers.alpha_star_lt_cloc_all_ge4
+#print axioms BirkhoffStarCerts.cert_c01_n3_minors_and_peak
+#print axioms BirkhoffStarCerts.cert_c02_n4_minors_and_straddle
+#print axioms BirkhoffStarCerts.cert_c03_n5_dominance_and_excess
+#print axioms BirkhoffStarCerts.cert_c04_n6_n7_dominance
+#print axioms BirkhoffStarCerts.cert_c05_universal_gap_3_to_10
+#print axioms BirkhoffStarCerts.cert_c06_j3_and_cyc_barrier
+#print axioms BirkhoffStarCerts.cert_c07_d3_cycle_edge_refutation
+#print axioms BirkhoffStarCerts.cert_c08_boundary_z2_refutation
+#print axioms BirkhoffStarCerts.cert_c09_transposition_threshold
+#print axioms BirkhoffStarCerts.cert_c10_slope_bifurcation
+#print axioms BirkhoffStarCerts.cert_c11_alpha_vs_cloc
+#print axioms BirkhoffStarCerts.cert_c12_n4_stability_ratios
+#print axioms BirkhoffStarCerts.cert_c13_support_edge_quartic
+#print axioms BirkhoffStarCerts.cert_c14_s4_kkt_slacks
+#print axioms BirkhoffStarCerts.cert_c15_n5_n6_exact_ratios
+#print axioms BirkhoffStarCerts.cert_c16_omega4_embedding_and_gap

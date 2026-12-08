@@ -1,0 +1,35 @@
+{
+  "excess_at_1_2": "-1/512",
+  "excess_at_2_3": "1/1296",
+  "id": "C02",
+  "minor_count": 16,
+  "minors_all_one": true,
+  "samples": [
+    {
+      "excess": "-1/512",
+      "positive": false,
+      "t": "1/2"
+    },
+    {
+      "excess": "15/8192",
+      "positive": true,
+      "t": "3/4"
+    },
+    {
+      "excess": "11/5000",
+      "positive": true,
+      "t": "4/5"
+    },
+    {
+      "excess": "639/320000",
+      "positive": true,
+      "t": "9/10"
+    },
+    {
+      "excess": "960399/3200000000",
+      "positive": true,
+      "t": "99/100"
+    }
+  ],
+  "title": "n=4 uniform (3x3) minors of I4+P4 and quartic barycenter non-starness"
+}
