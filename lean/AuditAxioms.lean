@@ -20,6 +20,9 @@ import BirkhoffStarCerts
 #print axioms BirkhoffStarBarriers.f4_support_edge_nonneg
 #print axioms BirkhoffStarBarriers.alpha_star_taylor_numerator
 #print axioms BirkhoffStarBarriers.alpha_star_lt_cloc_all_ge4
+#print axioms BirkhoffStarBarriers.support_edge_linear_coeff_nonneg
+#print axioms BirkhoffStarBarriers.f5_support_edge_nonneg
+#print axioms BirkhoffStarBarriers.bethe_slope_ge8_pos
 #print axioms BirkhoffStarCerts.cert_c01_n3_minors_and_peak
 #print axioms BirkhoffStarCerts.cert_c02_n4_minors_and_straddle
 #print axioms BirkhoffStarCerts.cert_c03_n5_dominance_and_excess

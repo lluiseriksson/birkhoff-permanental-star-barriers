@@ -1,27 +1,33 @@
 {
-  "factorization": "(1/3)*(2a-1)^2*(16a^2 - 16a + 26)",
+  "factorization_n4": "(1/3)*(2a-1)^2*(16a^2 - 16a + 26)",
+  "factorization_n5": "(5/1152)*(2a-1)^2*(1875*(2a-1)^2 + 3509)",
   "id": "C13",
   "samples": [
     {
       "F4": "26/3",
+      "F5": "3365/144",
       "a": "0"
     },
     {
       "F4": "23/12",
+      "F5": "79555/18432",
       "a": "1/4"
     },
     {
       "F4": "0",
+      "F5": "0",
       "a": "1/2"
     },
     {
       "F4": "23/12",
+      "F5": "79555/18432",
       "a": "3/4"
     },
     {
       "F4": "26/3",
+      "F5": "3365/144",
       "a": "1"
     }
   ],
-  "title": "Exact SOS quartic factorization of F4 on supp(C2^(4)) edge (1-a)I4 + a P4"
+  "title": "Exact SOS quartic factorizations of F4 and F5 on zero-slack support edges"
 }

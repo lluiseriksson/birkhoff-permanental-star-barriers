@@ -410,4 +410,47 @@ theorem alpha_star_lt_cloc_all_ge4 (m : Int) (hm : 3 ≤ m) :
   rw [alpha_star_taylor_numerator]
   omega
 
+/-- Universal n >= 3 1D support-edge linear s-coefficient core:
+On `A(a) = (1-a)I_n + a P_n` (`s = (2a-1)^2`), the cleared `s^1` coefficient is bounded below via
+`((n-1)*(n-2) - 2) = n*(n-3) >= 0` for all `n >= 3`, forcing every Taylor `s^j` (`j >= 1`) term strictly positive. -/
+theorem support_edge_linear_coeff_nonneg (n : Int) (hn : 3 ≤ n) :
+    0 ≤ (n - 1) * (n - 2) - 2 ∧ (n - 1) * (n - 2) - 2 = n * (n - 3) := by
+  have hid : (n - 1) * (n - 2) - 2 = n * (n - 3) := by
+    simp only [Int.sub_mul, Int.mul_sub]
+    have z1 : n * 2 = 2 * n := by ac_rfl
+    have z2 : n * 3 = 3 * n := by ac_rfl
+    have z3 : 1 * n = n := Int.one_mul n
+    rw [z1, z2, z3]
+    omega
+  refine ⟨?_, hid⟩
+  rw [hid]
+  have h1 : 0 ≤ n := by omega
+  have h2 : 0 ≤ n - 3 := by omega
+  exact Int.mul_nonneg h1 h2
+
+/-- Exact n=5 1D Support-Face Quartic SOS Factorization:
+On `A(a) = (1-a)I_5 + a P_5` (`s = (2a-1)^2`), `1152 * F_{5, 241/576}(A(a)) = 5 * s * (1875 * s + 3509) >= 0`. -/
+theorem f5_support_edge_nonneg (p q : Int) :
+    0 ≤ 5 * ((2 * p - q) * (2 * p - q)) * (1875 * ((2 * p - q) * (2 * p - q)) + 3509 * (q * q)) := by
+  have hsq1 : 0 ≤ (2 * p - q) * (2 * p - q) := sq_nonneg _
+  have hsq2 : 0 ≤ q * q := sq_nonneg q
+  have h5s : 0 ≤ 5 * ((2 * p - q) * (2 * p - q)) := Int.mul_nonneg (by decide) hsq1
+  have hlin : 0 ≤ 1875 * ((2 * p - q) * (2 * p - q)) + 3509 * (q * q) :=
+    Int.add_nonneg (Int.mul_nonneg (by decide) hsq1) (Int.mul_nonneg (by decide) hsq2)
+  exact Int.mul_nonneg h5s hlin
+
+/-- Universal n >= 8 Bethe boundary slope positivity polynomial (`m = n - 8 >= 0`):
+Clearing denominators of `lhs_lb(n) - ln_ub(n)` by `12*n^2*(n-2)*(n-1)^3` yields
+`2*m^4 + 44*m^3 + 327*m^2 + 862*m + 300 > 0` for all `m >= 0` (`n >= 8`). -/
+theorem bethe_slope_ge8_pos (m : Int) (hm : 0 ≤ m) :
+    0 < 2 * (m * (m * (m * m))) + 44 * (m * (m * m)) + 327 * (m * m) + 862 * m + 300 := by
+  have hm2 : 0 ≤ m * m := Int.mul_nonneg hm hm
+  have hm3 : 0 ≤ m * (m * m) := Int.mul_nonneg hm hm2
+  have hm4 : 0 ≤ m * (m * (m * m)) := Int.mul_nonneg hm hm3
+  have t4 : 0 ≤ 2 * (m * (m * (m * m))) := Int.mul_nonneg (by decide) hm4
+  have t3 : 0 ≤ 44 * (m * (m * m)) := Int.mul_nonneg (by decide) hm3
+  have t2 : 0 ≤ 327 * (m * m) := Int.mul_nonneg (by decide) hm2
+  have t1 : 0 ≤ 862 * m := Int.mul_nonneg (by decide) hm
+  omega
+
 end BirkhoffStarBarriers

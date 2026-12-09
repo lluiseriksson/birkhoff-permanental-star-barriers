@@ -329,19 +329,26 @@ def build_certificates():
         "s_19_20_mid_excess": str(ex_s19_20),
     }
 
-    # C10: Bifurcation of Fn'(0+) between n=3 (2/3 < ln 2) and n=4 (13/32 > ln 3/2)
+    # C10: Bifurcation of Fn'(0+) between n=3 (<0) and n=4..7 (>0)
     ln2_lo, ln2_hi = log_ratio_bounds(2, 1, 8)
     ln32_lo, ln32_hi = log_ratio_bounds(3, 2, 6)
     slope3_lin = 6 * (1 - qdiv(g_n(3), g_n(2)))
     slope4_lin = 8 * (1 - qdiv(g_n(4), g_n(3)))
     assert slope3_lin == Fraction(2, 3) and slope3_lin < ln2_lo
     assert slope4_lin == Fraction(13, 32) and slope4_lin > ln32_hi
+    slopes_4_to_7 = []
+    for n_k in (4, 5, 6, 7):
+        _, lhi = log_ratio_bounds(n_k - 1, n_k - 2, 8)
+        slin = 2 * n_k * (1 - qdiv(g_n(n_k), g_n(n_k - 1)))
+        assert slin > lhi
+        slopes_4_to_7.append({"n": n_k, "linear_slope": str(slin), "ln_upper": str(lhi), "gap": str(slin - lhi)})
     certs["C10"] = {
-        "title": "Exact rational boundary slope bifurcation n=3 (2/3 < ln 2) vs n=4 (13/32 > ln 3/2)",
+        "title": "Exact rational boundary slope bifurcation n=3 (2/3 < ln 2) vs n=4..7 (>0)",
         "n3_linear_slope": str(slope3_lin),
         "ln2_lower_bound": str(ln2_lo),
         "n4_linear_slope": str(slope4_lin),
         "ln32_upper_bound": str(ln32_hi),
+        "n4_to_7": slopes_4_to_7,
     }
 
     # C11: alpha_n^* vs c_loc(n) = n/(2(n-1)) for n=3..8
@@ -378,19 +385,29 @@ def build_certificates():
         "r4_J2_J2": str(r4_ex(j22)),
     }
 
-    # C13: Exact 1D face quartic along (1-a)I_4 + a P_4
+    # C13: Exact 1D face quartics along (1-a)I_4 + a P_4 and (1-a)I_5 + a P_5
     p4_perm = [[Fraction(1, 1) if j == (i + 1) % 4 else Fraction(0, 1) for j in range(4)] for i in range(4)]
     i4_perm = [[Fraction(1, 1) if j == i else Fraction(0, 1) for j in range(4)] for i in range(4)]
+    p5_perm = [[Fraction(1, 1) if j == (i + 1) % 5 else Fraction(0, 1) for j in range(5)] for i in range(5)]
+    i5_perm = [[Fraction(1, 1) if j == i else Fraction(0, 1) for j in range(5)] for i in range(5)]
+    d5 = d_n(5)
+    j5 = make_jn(5)
     face_samples = []
     for a in [Fraction(0, 1), Fraction(1, 4), Fraction(1, 2), Fraction(3, 4), Fraction(1, 1)]:
         ma = lin_comb(a, i4_perm, p4_perm)
         f4_val = qdiv(perm_exact(ma), d4) - 1 - Fraction(1, 3) * frob_sq_diff(ma, j4)
         cand = qpow(2 * a - 1, 2) * (16 * a * a - 16 * a + 26) * Fraction(1, 3)
         assert f4_val == cand
-        face_samples.append({"a": str(a), "F4": str(f4_val)})
+        m5 = lin_comb(a, i5_perm, p5_perm)
+        f5_val = qdiv(perm_exact(m5), d5) - 1 - Fraction(241, 576) * frob_sq_diff(m5, j5)
+        s_a = qpow(2 * a - 1, 2)
+        cand5 = 5 * s_a * (1875 * s_a + 3509) * Fraction(1, 1152)
+        assert f5_val == cand5
+        face_samples.append({"a": str(a), "F4": str(f4_val), "F5": str(f5_val)})
     certs["C13"] = {
-        "title": "Exact SOS quartic factorization of F4 on supp(C2^(4)) edge (1-a)I4 + a P4",
-        "factorization": "(1/3)*(2a-1)^2*(16a^2 - 16a + 26)",
+        "title": "Exact SOS quartic factorizations of F4 and F5 on zero-slack support edges",
+        "factorization_n4": "(1/3)*(2a-1)^2*(16a^2 - 16a + 26)",
+        "factorization_n5": "(5/1152)*(2a-1)^2*(1875*(2a-1)^2 + 3509)",
         "samples": face_samples,
     }
 
